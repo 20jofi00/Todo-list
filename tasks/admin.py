@@ -16,4 +16,4 @@ class TaskAdmin(admin.ModelAdmin):
         return ", ".join(tag.name for tag in obj.tags.all())
 
     def get_queryset(self, request):
-        return Task.objects.prefetch_related("tags")
+        return super().get_queryset(request).prefetch_related("tags")
