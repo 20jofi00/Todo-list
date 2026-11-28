@@ -1,4 +1,4 @@
-from django.urls import reverse, reverse_lazy
+from django.urls import reverse_lazy
 from django.views import generic
 from django.views.decorators.http import require_POST
 from django.shortcuts import get_object_or_404, redirect
