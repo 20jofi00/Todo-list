@@ -16,6 +16,10 @@
       <main class="col-md-9">
         {% block content %}{% endblock %}
       </main>
+            {% block pagination %}
+                {% include "includes/pagination.html" %}
+            {% endblock %}
+
     </div>
   </div>
 </body>

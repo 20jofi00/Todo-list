@@ -4,6 +4,9 @@ from django.db import models
 class Tag(models.Model):
     name = models.CharField(max_length=50, unique=True)
 
+    class Meta:
+        ordering = ("name", "-id")
+
     def __str__(self):
         return self.name
 
@@ -20,4 +23,4 @@ class Task(models.Model):
         return self.title
 
     class Meta:
-        ordering = ("is_completed", "-created_at")
+        ordering = ("is_completed", "-created_at", "-id")

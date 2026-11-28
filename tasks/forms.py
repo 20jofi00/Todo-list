@@ -18,3 +18,9 @@ class TaskForm(forms.ModelForm):
             "deadline",
             "tags",
         )
+        widgets = {
+            "deadline": forms.DateTimeInput(
+                attrs={"type": "datetime-local"},
+                format="%Y-%m-%dT%H:%M",
+            ),
+        }

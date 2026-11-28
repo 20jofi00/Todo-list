@@ -14,3 +14,6 @@ class TaskAdmin(admin.ModelAdmin):
     @admin.display(description="Tags")
     def display_tags(self, obj):
         return ", ".join(tag.name for tag in obj.tags.all())
+
+    def get_queryset(self, request):
+        return Task.objects.prefetch_related("tags")

@@ -9,31 +9,31 @@ from tasks.models import Tag, Task
 
 class TaskListView(generic.ListView):
     model = Task
+    queryset = Task.objects.prefetch_related("tags")
+    paginate_by = 10
 
 
 class TaskCreateView(generic.CreateView):
     model = Task
     form_class = TaskForm
-
-    def get_success_url(self):
-        return reverse(
-            "tasks:task-list",
-        )
+    success_url = reverse_lazy(
+        "tasks:task-list",
+    )
 
 
 class TaskUpdateView(generic.UpdateView):
     model = Task
     form_class = TaskForm
-
-    def get_success_url(self):
-        return reverse(
-            "tasks:task-list",
-        )
+    success_url = reverse_lazy(
+        "tasks:task-list",
+    )
 
 
 class TaskDeleteView(generic.DeleteView):
     model = Task
-    success_url = reverse_lazy("tasks:task-list")
+    success_url = reverse_lazy(
+        "tasks:task-list",
+    )
 
 
 @require_POST
@@ -47,26 +47,23 @@ def task_toggle(request, pk: int):
 
 class TagListView(generic.ListView):
     model = Tag
+    paginate_by = 10
 
 
 class TagCreateView(generic.CreateView):
     model = Tag
     form_class = TagForm
-
-    def get_success_url(self):
-        return reverse(
-            "tasks:tag-list",
-        )
+    success_url = reverse_lazy(
+        "tasks:tag-list",
+    )
 
 
 class TagUpdateView(generic.UpdateView):
     model = Tag
     form_class = TagForm
-
-    def get_success_url(self):
-        return reverse(
-            "tasks:tag-list",
-        )
+    success_url = reverse_lazy(
+        "tasks:tag-list",
+    )
 
 
 class TagDeleteView(generic.DeleteView):
